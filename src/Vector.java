@@ -20,7 +20,7 @@ public class Vector {
     }
 
 
-    public int getElement(int i) {
+    public int getElement(int i, boolean tipo) {
         if (tipo == true) {
             return vetor[i-1][0];
         } else {
@@ -28,7 +28,7 @@ public class Vector {
         }
     }
 
-    public void setElement(int i, int value) {
+    public void setElement(int i, int value, boolean tipo) {
         if (tipo == true) {
             vetor[i-1][0] = value;
         } else {

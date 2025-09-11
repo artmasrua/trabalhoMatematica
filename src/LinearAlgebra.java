@@ -115,15 +115,29 @@ public class LinearAlgebra {
 
     public int[][] dot(int a[][], int b[][]) {
 
-        if (a[0].length == b.length) {
+        if (a[0].length == b.length && a.length == 1) {
+            for (int i = 0; i < b.length; i++) {
+                a[0][i] += (a[0][i] * b[i][0]);
+            }
+
+        } else if (a[0].length == b.length && a[0].length == 1) {
+            for (int i = 0; i < b[0].length; i++) {
+                a[i][0] += a[i][0] * b[0][i];
+            }
+
+        } else if (a[0].length == b.length && a.length == 1 && b[0].length > 1) {
+            for (int i = 0; i < a[0].length; i++) {
+                for (int j = 0 ; j < b[0].length; j++) {
+                    a[0][i] += a[0][j] * b[i][j];
+                }
+            }
+
+        } else if (a[0].length == b.length) {
             for (int i = 0; i < b.length; i++) {
                 for (int j = 0; j < b[0].length; j++) {
                     a[i][j] += a[i][j] * b[i][j];
                 }
             }
-            return a;
-        } else {
-            System.out.println("Matrizes imcopativeis");
         }
         return a;
     }
@@ -190,6 +204,5 @@ public class LinearAlgebra {
 
     public int[][] solve(int a[][]) {
         return gauss(a);
-
     }
 }
